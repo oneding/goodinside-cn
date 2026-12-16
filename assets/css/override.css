@@ -81,6 +81,11 @@ span[aria-busy="true"]{display:none !important}
 /* 隐藏旧的临时按钮与骨架屏 */
 .gi-top-actions{display:none !important}
 
+/* 评价轮播：静态站无 JS，强制 3 张卡片横向均分并排（对齐英文版） */
+.swiperFade--gray .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important;padding:16px 0 40px !important}
+.swiperFade--gray .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important}
+.swiperFade--gray .swiper-slide article{width:100% !important;max-width:none !important}
+
 @media(max-width:1100px){.gi-employer{display:none}}
 @media(max-width:900px){
   .gi-nav{gap:12px}.gi-nav-link{font-size:11px}
