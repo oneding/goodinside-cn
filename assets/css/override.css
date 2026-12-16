@@ -63,18 +63,19 @@ span[aria-busy="true"]{display:none !important}
 /* 下拉菜单 */
 .gi-dropdown{position:absolute;top:100%;left:0;z-index:100010;display:none;background:#fff;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden}
 .gi-has-drop:hover .gi-dropdown,.gi-nav-item:focus-within .gi-dropdown{display:flex}
-.gi-drop-wide{width:460px}
+.gi-drop-wide{width:472px}
 .gi-drop-simple{width:190px}
-.gi-drop-feature{width:55%;min-height:210px;position:relative;padding:22px 18px;display:flex;flex-direction:column}
-.gi-drop-feature-txt{position:relative;z-index:1}
-.gi-drop-title{font-size:20px;font-weight:900;color:#111;line-height:1.1}
-.gi-drop-sub{font-size:12px;color:#4a4a4a;margin-top:4px}
-.gi-drop-btn{display:inline-block;margin-top:14px;border:1px solid #111;border-radius:999px;padding:7px 16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#111;background:transparent}
+.gi-drop-feature{width:56%;min-height:232px;position:relative;padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.gi-drop-feature-txt{position:relative;z-index:2}
+.gi-drop-title{font-size:25px;font-weight:900;color:#111;line-height:1.05;letter-spacing:-.5px}
+.gi-drop-sub{font-size:12px;color:#3a3a3a;margin-top:5px;font-weight:500}
+.gi-drop-btn{display:inline-block;margin-top:12px;border:1.5px solid #111;border-radius:999px;padding:7px 18px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#111;background:transparent}
 .gi-drop-btn:hover{background:#111;color:#fff}
-.gi-drop-img{position:absolute;right:0;bottom:0;width:62%;height:64%;object-fit:cover;object-position:top center;border-radius:60px 0 0 0}
-.gi-drop-links{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:11px}
-.gi-drop-col-title{font-size:12px;font-weight:800;color:#111;text-transform:uppercase;margin-bottom:2px}
-.gi-drop-links a{font-size:13px;font-weight:600;color:#333}
+/* 原站：照片铺满左区下半部，左上角轻微圆角，与蜜桃背景相接 */
+.gi-drop-img{position:absolute;left:0;bottom:0;width:100%;height:50%;object-fit:cover;object-position:center 32%;border-radius:0}
+.gi-drop-links{flex:1;padding:24px 20px;display:flex;flex-direction:column;gap:15px}
+.gi-drop-col-title{font-size:12px;font-weight:500;color:#8a8a8a;letter-spacing:.2px;margin-bottom:1px}
+.gi-drop-links a{font-size:14px;font-weight:700;color:#111}
 .gi-drop-links a:hover{color:#000;text-decoration:underline}
 
 /* 隐藏旧的临时按钮与骨架屏 */
