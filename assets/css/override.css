@@ -1,0 +1,33 @@
+/* 中文本地化覆盖样式 */
+:root { --gi-font: "Montserrat", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+html, body { font-family: var(--gi-font) !important; }
+body, button, input, textarea, select, a { font-family: var(--gi-font) !important; }
+
+/* 中文断行与字距优化 */
+h1, h2, h3, h4, h5, h6, p, li, span, div { word-break: break-word; }
+
+/* Builder.io 段落中英混排时行高微调 */
+[class*="builder-block"] { letter-spacing: 0; }
+
+/* 去掉原站可能的暗色强制（对角页面影响） */
+img { max-width: 100%; height: auto; }
+
+/* 保证本地缺失字体时按钮文字不变形 */
+button { cursor: pointer; }
+
+/* 顶部公告条占位（若原站结构移除后留白） */
+a { text-decoration: inherit; }
+
+/* 顶部右侧登录/开始按钮（本地化补充，原站靠 JS 渲染） */
+.gi-top-actions{position:fixed;top:11px;right:40px;z-index:99999;display:flex;align-items:center;gap:9px}
+.gi-top-actions a{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;transition:all .15s}
+.gi-login{background:#fff;color:#111;border:1px solid #111}
+.gi-login:hover{background:#f4f4f4}
+.gi-start{background:#FACD06;color:#111;border:1px solid #FACD06}
+.gi-start:hover{background:#e6b800}
+@media(max-width:1024px){.gi-top-actions{right:16px;top:8px}.gi-top-actions a{height:34px;padding:0 16px;font-size:12px}}
+@media(max-width:640px){.gi-top-actions .gi-login{display:none}}
+
+/* 隐藏原站 JS 骨架屏占位（静态站点无 JS，用上方真实按钮替代） */
+.react-loading-skeleton{display:none !important}
+span[aria-busy="true"]{display:none !important}
