@@ -131,3 +131,15 @@ a.btn-primary{color:#fff !important}
 /* 三阶段信任信息卡（朱红底）整块白字，覆盖原 text-black/70 */
 [style*="background-color:#B8352B"] .text-black\/70,
 [style*="background-color: #B8352B"] .text-black\/70{color:rgba(255,255,255,.9) !important}
+
+/* ==================== FAQ 手风琴图标：展开=减号，收起=加号 ==================== */
+/* 静态站无 JS，<details> 原生开合但内联 SVG 不会切换；用 CSS 按 open 状态统一控制 */
+details > summary i[class*="right-0"] svg{display:none !important}
+details > summary i[class*="right-0"]::before{
+  content:"+";
+  display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;
+  font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:300;line-height:1;
+  color:#111;
+}
+details[open] > summary i[class*="right-0"]::before{content:"−"}
