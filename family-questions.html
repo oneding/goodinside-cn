@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完成注册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/gi.css?v=20261217e">
+<link rel="stylesheet" href="assets/css/gi2.css?v=20261217e">
+<style id="gi-override">/* 中文本地化覆盖样式 */
+:root { --gi-font: "Montserrat", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+html, body { font-family: var(--gi-font) !important; }
+body, button, input, textarea, select, a { font-family: var(--gi-font) !important; }
+
+/* 中文断行与字距优化 */
+h1, h2, h3, h4, h5, h6, p, li, span, div { word-break: break-word; }
+
+/* Builder.io 段落中英混排时行高微调 */
+[class*="builder-block"] { letter-spacing: 0; }
+
+/* 去掉原站可能的暗色强制（对角页面影响） */
+img { max-width: 100%; height: auto; }
+
+/* 保证本地缺失字体时按钮文字不变形 */
+button { cursor: pointer; }
+
+/* 顶部公告条占位（若原站结构移除后留白） */
+a { text-decoration: inherit; }
+
+/* 顶部右侧登录/开始按钮（本地化补充，原站靠 JS 渲染） */
+.gi-top-actions{position:fixed;top:11px;right:40px;z-index:99999;display:flex;align-items:center;gap:9px}
+.gi-top-actions a{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;transition:all .15s}
+.gi-login{background:#fff;color:#111;border:1px solid #111}
+.gi-login:hover{background:#f4f4f4}
+.gi-start{background:#B8352B;color:#fff;border:1px solid #B8352B}
+.gi-start:hover{background:#9E2B22}
+@media(max-width:1024px){.gi-top-actions{right:16px;top:8px}.gi-top-actions a{height:34px;padding:0 16px;font-size:12px}}
+@media(max-width:640px){.gi-top-actions .gi-login{display:none}}
+
+/* 隐藏原站 JS 骨架屏占位（静态站点无 JS，用上方真实按钮替代） */
+.react-loading-skeleton{display:none !important}
+span[aria-busy="true"]{display:none !important}
+
+/* ==================== 原站风格导航栏 ==================== */
+/* 顶部公告条 */
+.gi-announce{position:relative;z-index:100002;background:#D7E6DE;color:#0b1f33;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 44px 7px 16px;font-size:12px;font-family:var(--gi-font);min-height:30px}
+.gi-announce-text{font-weight:500;line-height:1.3}
+.gi-announce-link{font-weight:700;text-decoration:underline;white-space:nowrap;color:#0b1f33}
+.gi-announce-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;cursor:default;opacity:.7}
+
+/* 主导航条 */
+.gi-header{position:sticky;top:0;z-index:100001;background:#fff;border-bottom:1px solid #e5e5e5;font-family:var(--gi-font)}
+.gi-header-inner{display:flex;align-items:center;gap:22px;height:56px;padding:0 20px;max-width:1600px;margin:0 auto}
+.gi-logo{display:block;flex:0 0 auto;width:74px;height:36px;color:#111}
+.gi-logo svg{width:74px;height:36px;display:block;fill:#111}
+.gi-nav{display:flex;align-items:center;gap:20px;flex:0 1 auto}
+.gi-nav-item{position:relative;display:flex;align-items:center;height:56px}
+.gi-nav-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#111;text-transform:uppercase;white-space:nowrap;padding:6px 0}
+.gi-nav-link:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.gi-active .gi-nav-link{text-decoration:underline;text-underline-offset:4px}
+.gi-caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #111;transform:translateY(1px)}
+
+/* 右侧操作区 */
+.gi-nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.gi-employer{font-size:11px;font-weight:800;letter-spacing:.3px;color:#111;text-transform:uppercase;white-space:nowrap}
+.gi-employer:hover{text-decoration:underline}
+.gi-login{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border:1px solid #111;border-radius:999px;font-size:12px;font-weight:800;color:#111;white-space:nowrap;background:#fff}
+.gi-login:hover{background:#f4f4f4}
+.gi-signup{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;background:#B8352B;border:1px solid #B8352B}
+.gi-signup:hover{background:#9E2B22}
+
+/* 下拉菜单 */
+.gi-dropdown{position:absolute;top:100%;left:0;z-index:100010;display:none;background:#fff;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden}
+.gi-has-drop:hover .gi-dropdown,.gi-nav-item:focus-within .gi-dropdown{display:flex}
+.gi-drop-wide{width:472px}
+.gi-drop-simple{width:190px}
+.gi-drop-feature{width:56%;min-height:232px;position:relative;padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.gi-drop-feature-txt{position:relative;z-index:2}
+.gi-drop-title{font-size:25px;font-weight:900;color:#111;line-height:1.05;letter-spacing:-.5px}
+.gi-drop-sub{font-size:12px;color:#3a3a3a;margin-top:5px;font-weight:500}
+.gi-drop-btn{display:inline-block;margin-top:12px;border:1.5px solid #111;border-radius:999px;padding:7px 18px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#111;background:transparent}
+.gi-drop-btn:hover{background:#111;color:#fff}
+/* 原站：照片铺满左区下半部，左上角轻微圆角，与蜜桃背景相接 */
+.gi-drop-img{position:absolute;left:0;bottom:0;width:100%;height:50%;object-fit:cover;object-position:center 32%;border-radius:0}
+.gi-drop-links{flex:1;padding:24px 20px;display:flex;flex-direction:column;gap:15px}
+.gi-drop-col-title{font-size:12px;font-weight:500;color:#8a8a8a;letter-spacing:.2px;margin-bottom:1px}
+.gi-drop-links a{font-size:14px;font-weight:700;color:#111}
+.gi-drop-links a:hover{color:#000;text-decoration:underline}
+
+/* 隐藏旧的临时按钮与骨架屏 */
+.gi-top-actions{display:none !important}
+
+/* 评价轮播：静态站无 JS，强制 3 张卡片横向均分并排（对齐英文版） */
+.swiperFade--gray .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important;padding:16px 0 40px !important}
+.swiperFade--gray .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important}
+.swiperFade--gray .swiper-slide article{width:100% !important;max-width:none !important}
+
+/* 其它轮播（专家团队等）：静态站无 JS，强制所有 slide 横向均分并排全部显示 */
+.swiperFade:not(.swiperFade--gray) .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important}
+.swiperFade:not(.swiperFade--gray) .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important;left:auto !important}
+
+/* ==================== Feature spotlight / Dr. Becky in your pocket ==================== */
+.gi-feature-spotlight{background:#fff;padding:24px 20px 34px;font-family:var(--gi-font)}
+.gi-fs-inner{max-width:1120px;margin:0 auto;text-align:center}
+.gi-fs-kicker{font-size:13px;color:#5a5a5a;font-weight:500;margin:0 0 10px}
+.gi-fs-title{font-size:40px;line-height:1.15;font-weight:800;color:#1a1a1a;margin:0 0 16px;letter-spacing:-.5px}
+.gi-fs-desc{font-size:16px;line-height:1.6;color:#5a5a5a;max-width:760px;margin:0 auto 34px}
+.gi-fs-cards{display:flex;gap:22px;justify-content:center;align-items:stretch;text-align:left}
+.gi-fs-card{flex:1 1 0;max-width:540px;background:#F6F1E6;border:1px solid #e6dcc6;border-radius:20px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.gi-fs-tag{display:inline-block;align-self:flex-start;background:#B8352B;color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:5px 10px;margin-bottom:14px}
+.gi-fs-card-title{font-size:21px;line-height:1.25;font-weight:800;color:#1a1a1a;margin:0 0 8px}
+.gi-fs-card-desc{font-size:14px;line-height:1.55;color:#5a5a5a;margin:0 0 22px}
+.gi-fs-shots{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:auto;min-height:0}
+.gi-fs-shots img{width:50%;max-width:260px;height:auto;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 -1px 14px rgba(0,0,0,.08)}
+@media(max-width:900px){
+  .gi-fs-title{font-size:30px}
+  .gi-fs-desc{font-size:15px}
+  .gi-fs-cards{flex-direction:column;align-items:center}
+  .gi-fs-card{width:100%;max-width:540px;padding-bottom:0}
+}
+@media(max-width:640px){
+  .gi-fs-title{font-size:26px}
+  .gi-fs-card-title{font-size:19px}
+}
+
+@media(max-width:1100px){.gi-employer{display:none}}
+@media(max-width:900px){
+  .gi-nav{gap:12px}.gi-nav-link{font-size:11px}
+  .gi-login{display:none}.gi-header-inner{gap:12px;padding:0 12px}
+  .gi-announce-text{font-size:11px}
+}
+@media(max-width:680px){
+  .gi-nav{display:none}
+  .gi-announce{padding:6px 30px 6px 10px;font-size:10px}
+  .gi-signup{margin-left:auto}
+}
+
+/* ==================== 东方配色：朱红底按钮统一白字（对比度修正） ==================== */
+.btn-primary,
+.btn.btn-primary,
+a.btn-primary{color:#fff !important}
+.btn-primary:hover,
+.btn-primary:active{color:#fff !important;background-color:#9E2B22 !important;border-color:#9E2B22 !important}
+/* 三阶段信任信息卡（朱红底）整块白字，覆盖原 text-black/70 */
+[style*="background-color:#B8352B"] .text-black\/70,
+[style*="background-color: #B8352B"] .text-black\/70{color:rgba(255,255,255,.9) !important}
+
+/* ==================== FAQ 手风琴图标：展开=减号，收起=加号 ==================== */
+/* 静态站无 JS，<details> 原生开合但内联 SVG 不会切换；用 CSS 按 open 状态统一控制 */
+details > summary i[class*="right-0"] svg{display:none !important}
+details > summary i[class*="right-0"]::before{
+  content:"+";
+  display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;
+  font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:300;line-height:1;
+  color:#111;
+}
+details[open] > summary i[class*="right-0"]::before{content:"−"}
+
+/* Why membership 轮播：原站每屏 3 个 + 分页；静态站显示前 3 个对齐英文原版 */
+.swiper-wrapper.gi-carousel-3per{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:16px !important;width:100% !important}
+.gi-carousel-3per > .swiper-slide{width:auto !important;max-width:none !important;min-width:0 !important;opacity:1 !important;flex:none !important}
+.gi-carousel-3per > .swiper-slide:nth-child(n+4){display:none !important}
+@media(max-width:900px){.swiper-wrapper.gi-carousel-3per{grid-template-columns:1fr !important}.gi-carousel-3per > .swiper-slide:nth-child(n+2){display:none !important}}
+
+/* membership 手机图统一等高对齐：不同原图宽高比在固定高度容器内 contain 居中 */
+.gi-carousel-3per .css-ka5w9d{height:596px !important;display:flex !important;align-items:flex-start !important;justify-content:center !important}
+.gi-carousel-3per .css-ka5w9d picture{display:flex !important;align-items:flex-start !important;justify-content:center !important;height:100% !important}
+.gi-carousel-3per .css-ka5w9d img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:top center !important;margin:0 auto !important}
+@media(max-width:640px){.gi-carousel-3per .css-ka5w9d{height:auto !important}}
+
+/* ==================== quiz 欢迎页（原站 JS 渲染，静态重建） ==================== */
+.gi-quiz-page{min-height:calc(100vh - 86px);display:flex;align-items:center;justify-content:center;background:#F6F1E6;padding:40px 20px;font-family:var(--gi-font)}
+.gi-quiz-card{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.gi-quiz-icon{width:56px;height:62px;color:#B8352B}
+.gi-quiz-icon svg{display:block;width:56px;height:62px;fill:#B8352B}
+.gi-quiz-title{font-size:34px;line-height:1.2;font-weight:800;color:#1a1a1a;letter-spacing:-.5px;margin:0}
+.gi-quiz-sub{font-size:16px;line-height:1.6;color:#5a5a5a;margin:0}
+.gi-quiz-actions{width:100%;max-width:520px;margin-top:10px}
+.gi-quiz-btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;background:#B8352B;color:#fff;font-size:15px;font-weight:800;letter-spacing:.3px;text-decoration:none;transition:background .15s}
+.gi-quiz-btn:hover{background:#9E2B22;color:#fff}
+@media(max-width:640px){
+  .gi-quiz-page{min-height:calc(100vh - 76px);padding:28px 18px}
+  .gi-quiz-title{font-size:27px}
+  .gi-quiz-sub{font-size:15px}
+  .gi-quiz-icon,.gi-quiz-icon svg{width:48px;height:54px}
+}
+
+/* ==================== quiz 年龄问答页 family-questions（原站 JS 渲染，静态重建） ==================== */
+.gi-fq-page{min-height:calc(100vh - 86px);display:flex;flex-direction:column;align-items:center;background:#F6F1E6;font-family:var(--gi-font);padding:0 0 24px}
+.gi-fq-top{width:100%;max-width:520px;margin:18px auto 0;padding:0 4px;display:flex;align-items:center;gap:16px}
+.gi-fq-back{display:inline-flex;align-items:center;gap:2px;color:#1a1a1a;text-decoration:none;font-size:13px;font-weight:700;flex:0 0 auto}
+.gi-fq-back svg{width:20px;height:20px}
+.gi-fq-back:hover{color:#B8352B}
+.gi-fq-progress{flex:1;height:8px;background:rgba(0,0,0,.1);border-radius:999px;overflow:hidden}
+.gi-fq-progress-fill{display:block;height:100%;background:#B8352B;border-radius:999px;transition:width .3s}
+.gi-fq-section{width:100%;max-width:520px;margin:14px auto 0;padding:0 4px;flex:1 1 auto}
+.gi-fq-card{display:block;width:100%;max-height:460px;overflow-y:auto;background:#fff;border:0;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:26px 24px;margin:0;box-sizing:border-box}
+.gi-fq-head{margin-bottom:18px}
+.gi-fq-title{font-size:22px;line-height:1.25;font-weight:800;color:#1a1a1a;letter-spacing:-.3px;margin:0 0 6px}
+.gi-fq-sub{font-size:12px;color:#7a7a7a;margin:0}
+.gi-fq-opts{display:flex;flex-direction:column;gap:10px}
+.gi-fq-opt{display:flex;align-items:center;min-height:52px;padding:12px 16px;border:1px solid #cfcfcf;border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:#1a1a1a;letter-spacing:-.2px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:border-color .15s,background .15s,box-shadow .15s}
+.gi-fq-opt input{position:absolute;opacity:0;width:0;height:0}
+.gi-fq-opt:hover{border-color:#B8352B}
+.gi-fq-opt:has(input:checked){border-color:#B8352B;background:#FBEFEC;box-shadow:0 0 0 2px rgba(184,53,43,.15)}
+.gi-fq-opt:has(input:focus-visible){outline:2px solid #B8352B;outline-offset:2px}
+.gi-fq-footer{width:100%;max-width:520px;margin:16px auto 0;padding:0 4px}
+.gi-fq-btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:999px;background:#B8352B;color:#fff;font-size:14px;font-weight:800;letter-spacing:.4px;text-decoration:none;transition:background .15s}
+.gi-fq-btn:hover{background:#9E2B22;color:#fff}
+@media(max-width:640px){
+  .gi-fq-page{min-height:calc(100vh - 76px)}
+  .gi-fq-title{font-size:20px}
+  .gi-fq-card{max-height:52vh;padding:20px 16px}
+  .gi-fq-opt{font-size:13px;min-height:48px}
+}
+</style>
+</head><body>
+
+<!-- ===== Good Inside 中文导航栏 ===== -->
+<div class="gi-announce">
+  <span class="gi-announce-text">深度感受型孩子 101 课程回归！12 月 16 日美东时间上午 10 点，加入 Becky 博士直播。</span>
+  <a href="workshop-dfk.html" class="gi-announce-link">立即报名 ›</a>
+  <span class="gi-announce-close" aria-hidden="true">×</span>
+</div>
+<header class="gi-header" role="banner">
+  <div class="gi-header-inner">
+    <a href="index.html" class="gi-logo" aria-label="Good Inside 首页"><svg fill="none" height="41" viewbox="0 0 85 41" width="85" xmlns="http://www.w3.org/2000/svg"><path d="M16.84 19.65c-1.482 0-2.83-.252-4.006-.749-1.177-.497-2.19-1.182-3.005-2.033a8.987 8.987 0 0 1-1.897-2.98 9.88 9.88 0 0 1-.662-3.602c0-1.312.235-2.557.699-3.7a9.002 9.002 0 0 1 1.933-2.97 9.079 9.079 0 0 1 2.956-1.97c1.144-.482 2.421-.724 3.8-.724 1.763 0 3.302.336 4.578.997a9.749 9.749 0 0 1 2.806 2.172.34.34 0 0 1-.062.502l-2.721 1.92a.347.347 0 0 1-.468-.072 4.77 4.77 0 0 0-1.48-1.217c-.746-.396-1.631-.596-2.628-.596a5.35 5.35 0 0 0-2.136.432 5.458 5.458 0 0 0-1.741 1.187 5.615 5.615 0 0 0-1.173 1.792 5.83 5.83 0 0 0-.43 2.247c0 .835.135 1.602.404 2.282a5.292 5.292 0 0 0 1.148 1.783 5.089 5.089 0 0 0 1.775 1.167c.678.268 1.43.404 2.23.404 1.129 0 2.095-.275 2.874-.82.78-.543 1.576-1.561 1.816-2.642h-4.983a.34.34 0 0 1-.34-.34V9.172a.34.34 0 0 1 .34-.34h8.855a.34.34 0 0 1 .34.34v1.526c0 1.194-.215 2.35-.636 3.434a8.682 8.682 0 0 1-1.794 2.853 8.634 8.634 0 0 1-2.791 1.942c-1.08.481-2.294.724-3.601.724Zm18.511.001c-1.039 0-2.012-.183-2.89-.545a6.855 6.855 0 0 1-2.263-1.482 6.835 6.835 0 0 1-1.471-2.202 6.908 6.908 0 0 1-.532-2.695c0-.953.18-1.86.532-2.695A6.987 6.987 0 0 1 30.2 7.817a6.742 6.742 0 0 1 2.26-1.494 7.57 7.57 0 0 1 2.891-.546c1.022 0 1.98.183 2.852.544A7.11 7.11 0 0 1 40.48 7.82a7.004 7.004 0 0 1 1.51 2.213c.36.835.542 1.742.542 2.694 0 .953-.178 1.86-.532 2.695a6.74 6.74 0 0 1-1.483 2.2 7.003 7.003 0 0 1-2.264 1.483c-.872.364-1.848.547-2.903.547Zm.025-10.349c-.462 0-.907.089-1.324.265a3.39 3.39 0 0 0-1.086.725 3.408 3.408 0 0 0-.99 2.41 3.362 3.362 0 0 0 2.075 3.135 3.37 3.37 0 0 0 1.323.265 3.37 3.37 0 0 0 1.323-.265 3.37 3.37 0 0 0 1.81-1.797 3.36 3.36 0 0 0 .264-1.339c0-.462-.089-.906-.265-1.323a3.379 3.379 0 0 0-.725-1.086 3.39 3.39 0 0 0-1.086-.725 3.34 3.34 0 0 0-1.32-.265Zm16.635 10.35c-1.039 0-2.011-.184-2.89-.547a6.856 6.856 0 0 1-2.263-1.481 6.854 6.854 0 0 1-1.47-2.202 6.91 6.91 0 0 1-.532-2.697c0-.953.179-1.86.531-2.695a6.988 6.988 0 0 1 1.473-2.215 6.742 6.742 0 0 1 2.261-1.494 7.572 7.572 0 0 1 2.89-.546c1.022 0 1.98.183 2.852.544a7.112 7.112 0 0 1 2.278 1.498 7.025 7.025 0 0 1 1.51 2.213c.36.835.544 1.742.544 2.694 0 .953-.178 1.86-.532 2.695a6.776 6.776 0 0 1-1.483 2.2 7.004 7.004 0 0 1-2.265 1.483c-.873.366-1.85.55-2.904.55Zm.026-10.35c-.462 0-.906.089-1.323.265a3.39 3.39 0 0 0-1.086.725 3.408 3.408 0 0 0-.99 2.409 3.362 3.362 0 0 0 2.075 3.136 3.37 3.37 0 0 0 1.323.265 3.37 3.37 0 0 0 1.323-.265c.415-.174.779-.418 1.086-.723a3.36 3.36 0 0 0 .988-2.41c0-.463-.089-.908-.265-1.324a3.38 3.38 0 0 0-.725-1.086 3.408 3.408 0 0 0-1.086-.725 3.324 3.324 0 0 0-1.32-.267Zm10.045 9.752V1.52a.34.34 0 0 1 .34-.34h6.045c1.414 0 2.72.235 3.882.7 1.16.464 2.167 1.11 2.995 1.921a8.624 8.624 0 0 1 1.932 2.878c.454 1.102.686 2.315.686 3.609 0 1.293-.238 2.512-.71 3.62a8.771 8.771 0 0 1-1.957 2.88c-.828.804-1.83 1.445-2.982 1.909-1.153.464-2.42.7-3.766.7h-6.122a.346.346 0 0 1-.343-.343Zm3.936-3.313h2.32c.853 0 1.634-.142 2.32-.417.69-.277 1.29-.67 1.784-1.163a5.057 5.057 0 0 0 1.138-1.748c.26-.663.39-1.377.39-2.127 0-.763-.127-1.487-.376-2.15a5.02 5.02 0 0 0-1.112-1.748 5.121 5.121 0 0 0-1.8-1.166c-.705-.275-1.52-.416-2.422-.416h-2.244V15.74h.002ZM.734 39.968V22.365a.34.34 0 0 1 .34-.34h3.323a.34.34 0 0 1 .34.34v17.603a.34.34 0 0 1-.34.34H1.076a.34.34 0 0 1-.342-.34Zm19.35.18L12.37 27.81v12.155a.34.34 0 0 1-.34.34H8.941a.34.34 0 0 1-.34-.34v-17.6a.34.34 0 0 1 .34-.34h3.748a.34.34 0 0 1 .288.158l7.403 11.793V22.365a.34.34 0 0 1 .34-.34h3.065a.34.34 0 0 1 .34.34v17.603a.34.34 0 0 1-.34.34H20.37a.34.34 0 0 1-.287-.16Zm14.266.417c-1.024 0-1.954-.092-2.763-.277a9.997 9.997 0 0 1-2.209-.765 8.614 8.614 0 0 1-1.774-1.161c-.365-.312-.71-.643-1.03-.988a.34.34 0 0 1 .04-.496l2.867-2.294a.342.342 0 0 1 .485.063 6.294 6.294 0 0 0 1.668 1.515c.795.488 1.762.736 2.873.736.833 0 1.48-.185 1.922-.551.459-.378.69-.874.69-1.47 0-.367-.095-.681-.285-.934-.18-.239-.455-.45-.821-.622-.34-.16-.764-.31-1.257-.443a51.109 51.109 0 0 0-1.736-.427 22.058 22.058 0 0 1-2.064-.574 6.783 6.783 0 0 1-1.836-.917 4.544 4.544 0 0 1-1.314-1.473c-.337-.59-.506-1.354-.506-2.266 0-.78.164-1.513.488-2.177.326-.67.781-1.255 1.351-1.745.574-.491 1.273-.882 2.08-1.163.81-.28 1.717-.423 2.697-.423.835 0 1.605.071 2.29.213a8.19 8.19 0 0 1 1.885.624 8.28 8.28 0 0 1 1.623 1.025c.348.28.693.587 1.031.918a.34.34 0 0 1-.03.51l-2.572 2.002a.344.344 0 0 1-.481-.064 5.089 5.089 0 0 0-1.34-1.2c-.677-.411-1.52-.619-2.51-.619-.841 0-1.476.2-1.887.59-.415.394-.624.85-.624 1.354 0 .363.115.666.345.907.206.216.499.399.872.542.347.132.765.258 1.246.371.472.112.992.235 1.558.373.696.153 1.407.345 2.122.574.692.223 1.332.54 1.898.943.56.397 1.023.91 1.38 1.527.353.61.532 1.405.532 2.365 0 .85-.172 1.639-.514 2.345a5.755 5.755 0 0 1-1.43 1.86 6.741 6.741 0 0 1-2.182 1.24 8.286 8.286 0 0 1-2.778.452Zm10.271-.597V22.365a.34.34 0 0 1 .34-.34h3.322a.34.34 0 0 1 .34.34v17.603a.34.34 0 0 1-.34.34h-3.322a.34.34 0 0 1-.34-.34Zm8.148 0V22.365a.34.34 0 0 1 .34-.34h6.068c1.42 0 2.73.238 3.897.703 1.164.465 2.175 1.114 3.005 1.928a8.661 8.661 0 0 1 1.938 2.888c.457 1.106.689 2.324.689 3.623 0 1.298-.24 2.52-.713 3.632a8.811 8.811 0 0 1-1.965 2.89 9.203 9.203 0 0 1-2.995 1.916c-1.157.466-2.428.703-3.779.703h-6.146a.339.339 0 0 1-.339-.34Zm3.95-3.328h2.33c.855 0 1.64-.141 2.328-.418a5.303 5.303 0 0 0 1.79-1.168 5.094 5.094 0 0 0 1.144-1.754c.26-.666.392-1.382.392-2.133 0-.767-.127-1.493-.378-2.157a5.056 5.056 0 0 0-1.116-1.755 5.134 5.134 0 0 0-1.807-1.17c-.708-.277-1.526-.418-2.43-.418H56.72V36.64Zm15.152 3.328V22.365a.34.34 0 0 1 .34-.34h11.777a.34.34 0 0 1 .34.34v2.962a.34.34 0 0 1-.34.34H75.82v3.627h8.167a.34.34 0 0 1 .34.34v2.962a.34.34 0 0 1-.34.34H75.82v3.73h8.167a.34.34 0 0 1 .34.34v2.962a.34.34 0 0 1-.34.34H72.21a.34.34 0 0 1-.34-.34Z" fill="currentColor"></path></svg></a>
+    <nav class="gi-nav" aria-label="主导航">
+      <div class="gi-nav-item gi-has-drop">
+        <a href="baby.html" class="gi-nav-link">婴儿 <span class="gi-caret"></span></a>
+        <div class="gi-dropdown gi-drop-wide">
+          <div class="gi-drop-feature" style="background-color:#D98870;">
+            <div class="gi-drop-feature-txt">
+              <div class="gi-drop-title">婴儿</div>
+              <div class="gi-drop-sub">怀孕 - 2 岁</div>
+              <a href="baby.html" class="gi-drop-btn">探索婴儿版</a>
+            </div>
+            <img src="assets/img/nav_baby_hero.jpg" alt="妈妈与宝宝" class="gi-drop-img" />
+          </div>
+          <div class="gi-drop-links">
+            <div class="gi-drop-col-title">主题</div>
+            <a href="baby-sleep.html">睡眠</a>
+            <a href="baby-feed.html">喂养</a>
+            <a href="baby.html">发育</a>
+          </div>
+        </div>
+      </div>
+      <div class="gi-nav-item gi-has-drop">
+        <a href="core.html" class="gi-nav-link">儿童 <span class="gi-caret"></span></a>
+        <div class="gi-dropdown gi-drop-wide">
+          <div class="gi-drop-feature" style="background-color:#F0E4D4;">
+            <div class="gi-drop-feature-txt">
+              <div class="gi-drop-title">儿童</div>
+              <div class="gi-drop-sub">2 - 10 岁</div>
+              <a href="core.html" class="gi-drop-btn">探索儿童版</a>
+            </div>
+            <img src="assets/img/58a3a187855dbf2a.jpg" alt="家长与孩子" class="gi-drop-img" />
+          </div>
+          <div class="gi-drop-links">
+            <div class="gi-drop-col-title">主题</div>
+            <a href="core.html">抗拒</a>
+            <a href="core.html">问题行为</a>
+            <a href="core.html">倾听</a>
+            <a href="core.html">入学焦虑</a>
+            <a href="core.html">手足冲突</a>
+          </div>
+        </div>
+      </div>
+      <div class="gi-nav-item">
+        <a href="teen.html" class="gi-nav-link">青少年</a>
+      </div>
+      <div class="gi-nav-item">
+        <a href="parent-coaching.html" class="gi-nav-link">1 对 1 辅导</a>
+      </div>
+      <div class="gi-nav-item gi-has-drop">
+        <a href="workshops.html" class="gi-nav-link">资源 <span class="gi-caret"></span></a>
+        <div class="gi-dropdown gi-drop-simple">
+          <div class="gi-drop-links">
+            <a href="workshops.html">工作坊</a>
+            <a href="podcast.html">播客</a>
+            <a href="reviews.html">用户评价</a>
+            <a href="download-app.html">下载应用</a>
+            <a href="better.html">育儿模式测试</a>
+          </div>
+        </div>
+      </div>
+      <div class="gi-nav-item">
+        <a href="index.html" class="gi-nav-link">关于</a>
+      </div>
+    </nav>
+    <div class="gi-nav-actions">
+      <a href="employee.html" class="gi-employer">面向雇主</a>
+      <a href="login.html" class="gi-login">登录</a>
+      <a href="family-questions.html" class="gi-signup">完成注册</a>
+    </div>
+  </div>
+</header>
+
+
+<main class="gi-fq-page">
+  <div class="gi-fq-top">
+    <a href="quiz.html" class="gi-fq-back" aria-label="返回"><svg width="20" height="20" viewbox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>返回</span></a>
+    <div class="gi-fq-progress"><span class="gi-fq-progress-fill" style="width:15%"></span></div>
+  </div>
+  <section class="gi-fq-section">
+    <fieldset class="gi-fq-card">
+      <div class="gi-fq-head">
+        <h1 class="gi-fq-title">你的孩子多大？</h1>
+        <p class="gi-fq-sub">请选择所有符合的选项。</p>
+      </div>
+      <div class="gi-fq-opts">
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Baby on the way"><span>即将到来的宝宝</span></label>
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Baby (0 - 23 months)"><span>宝宝（0 - 23 个月）</span></label>
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Toddler (2 - 4 years)"><span>幼儿（2 - 4 岁）</span></label>
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Kid (5 - 7 years)"><span>儿童（5 - 7 岁）</span></label>
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Tween (8 - 12 years)"><span>少年（8 - 12 岁）</span></label>
+      <label class="gi-fq-opt"><input type="checkbox" name="kid_age" value="Teen (13 - 18 years)"><span>青少年（13 - 18 岁）</span></label>
+      </div>
+    </fieldset>
+  </section>
+  <footer class="gi-fq-footer">
+    <a href="membership.html" class="gi-fq-btn">继续</a>
+  </footer>
+</main>
+
+</body></html>

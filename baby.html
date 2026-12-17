@@ -185,6 +185,35 @@ details[open] > summary i[class*="right-0"]::before{content:"−"}
   .gi-quiz-sub{font-size:15px}
   .gi-quiz-icon,.gi-quiz-icon svg{width:48px;height:54px}
 }
+
+/* ==================== quiz 年龄问答页 family-questions（原站 JS 渲染，静态重建） ==================== */
+.gi-fq-page{min-height:calc(100vh - 86px);display:flex;flex-direction:column;align-items:center;background:#F6F1E6;font-family:var(--gi-font);padding:0 0 24px}
+.gi-fq-top{width:100%;max-width:520px;margin:18px auto 0;padding:0 4px;display:flex;align-items:center;gap:16px}
+.gi-fq-back{display:inline-flex;align-items:center;gap:2px;color:#1a1a1a;text-decoration:none;font-size:13px;font-weight:700;flex:0 0 auto}
+.gi-fq-back svg{width:20px;height:20px}
+.gi-fq-back:hover{color:#B8352B}
+.gi-fq-progress{flex:1;height:8px;background:rgba(0,0,0,.1);border-radius:999px;overflow:hidden}
+.gi-fq-progress-fill{display:block;height:100%;background:#B8352B;border-radius:999px;transition:width .3s}
+.gi-fq-section{width:100%;max-width:520px;margin:14px auto 0;padding:0 4px;flex:1 1 auto}
+.gi-fq-card{display:block;width:100%;max-height:460px;overflow-y:auto;background:#fff;border:0;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:26px 24px;margin:0;box-sizing:border-box}
+.gi-fq-head{margin-bottom:18px}
+.gi-fq-title{font-size:22px;line-height:1.25;font-weight:800;color:#1a1a1a;letter-spacing:-.3px;margin:0 0 6px}
+.gi-fq-sub{font-size:12px;color:#7a7a7a;margin:0}
+.gi-fq-opts{display:flex;flex-direction:column;gap:10px}
+.gi-fq-opt{display:flex;align-items:center;min-height:52px;padding:12px 16px;border:1px solid #cfcfcf;border-radius:12px;background:#fff;font-size:14px;font-weight:700;color:#1a1a1a;letter-spacing:-.2px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:border-color .15s,background .15s,box-shadow .15s}
+.gi-fq-opt input{position:absolute;opacity:0;width:0;height:0}
+.gi-fq-opt:hover{border-color:#B8352B}
+.gi-fq-opt:has(input:checked){border-color:#B8352B;background:#FBEFEC;box-shadow:0 0 0 2px rgba(184,53,43,.15)}
+.gi-fq-opt:has(input:focus-visible){outline:2px solid #B8352B;outline-offset:2px}
+.gi-fq-footer{width:100%;max-width:520px;margin:16px auto 0;padding:0 4px}
+.gi-fq-btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:999px;background:#B8352B;color:#fff;font-size:14px;font-weight:800;letter-spacing:.4px;text-decoration:none;transition:background .15s}
+.gi-fq-btn:hover{background:#9E2B22;color:#fff}
+@media(max-width:640px){
+  .gi-fq-page{min-height:calc(100vh - 76px)}
+  .gi-fq-title{font-size:20px}
+  .gi-fq-card{max-height:52vh;padding:20px 16px}
+  .gi-fq-opt{font-size:13px;min-height:48px}
+}
 </style>
 </head><body>
 
@@ -263,7 +292,7 @@ details[open] > summary i[class*="right-0"]::before{content:"−"}
     <div class="gi-nav-actions">
       <a href="employee.html" class="gi-employer">面向雇主</a>
       <a href="login.html" class="gi-login">登录</a>
-      <a href="quiz.html" class="gi-signup">完成注册</a>
+      <a href="family-questions.html" class="gi-signup">完成注册</a>
     </div>
   </div>
 </header>
