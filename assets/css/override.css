@@ -86,6 +86,10 @@ span[aria-busy="true"]{display:none !important}
 .swiperFade--gray .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important}
 .swiperFade--gray .swiper-slide article{width:100% !important;max-width:none !important}
 
+/* 其它轮播（专家团队等）：静态站无 JS，强制所有 slide 横向均分并排全部显示 */
+.swiperFade:not(.swiperFade--gray) .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important}
+.swiperFade:not(.swiperFade--gray) .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important;left:auto !important}
+
 /* ==================== Feature spotlight / Dr. Becky in your pocket ==================== */
 .gi-feature-spotlight{background:#fff;padding:24px 20px 34px;font-family:var(--gi-font)}
 .gi-fs-inner{max-width:1120px;margin:0 auto;text-align:center}
