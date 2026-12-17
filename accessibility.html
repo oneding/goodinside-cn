@@ -162,6 +162,12 @@ details[open] > summary i[class*="right-0"]::before{content:"−"}
 .gi-carousel-3per > .swiper-slide{width:auto !important;max-width:none !important;min-width:0 !important;opacity:1 !important;flex:none !important}
 .gi-carousel-3per > .swiper-slide:nth-child(n+4){display:none !important}
 @media(max-width:900px){.swiper-wrapper.gi-carousel-3per{grid-template-columns:1fr !important}.gi-carousel-3per > .swiper-slide:nth-child(n+2){display:none !important}}
+
+/* membership 手机图统一等高对齐：不同原图宽高比在固定高度容器内 contain 居中 */
+.gi-carousel-3per .css-ka5w9d{height:596px !important;display:flex !important;align-items:flex-start !important;justify-content:center !important}
+.gi-carousel-3per .css-ka5w9d picture{display:flex !important;align-items:flex-start !important;justify-content:center !important;height:100% !important}
+.gi-carousel-3per .css-ka5w9d img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:top center !important;margin:0 auto !important}
+@media(max-width:640px){.gi-carousel-3per .css-ka5w9d{height:auto !important}}
 </style>
 </head><body>
 
