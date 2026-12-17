@@ -147,3 +147,9 @@ details > summary i[class*="right-0"]::before{
   color:#111;
 }
 details[open] > summary i[class*="right-0"]::before{content:"−"}
+
+/* Why membership 轮播：原站每屏 3 个 + 分页；静态站显示前 3 个对齐英文原版 */
+.swiper-wrapper.gi-carousel-3per{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:16px !important;width:100% !important}
+.gi-carousel-3per > .swiper-slide{width:auto !important;max-width:none !important;min-width:0 !important;opacity:1 !important;flex:none !important}
+.gi-carousel-3per > .swiper-slide:nth-child(n+4){display:none !important}
+@media(max-width:900px){.swiper-wrapper.gi-carousel-3per{grid-template-columns:1fr !important}.gi-carousel-3per > .swiper-slide:nth-child(n+2){display:none !important}}

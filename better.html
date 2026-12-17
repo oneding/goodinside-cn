@@ -7,7 +7,162 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/gi.css?v=20261217e">
 <link rel="stylesheet" href="assets/css/gi2.css?v=20261217e">
-<link rel="stylesheet" href="assets/css/override.css?v=20261217e">
+<style id="gi-override">/* 中文本地化覆盖样式 */
+:root { --gi-font: "Montserrat", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif; }
+html, body { font-family: var(--gi-font) !important; }
+body, button, input, textarea, select, a { font-family: var(--gi-font) !important; }
+
+/* 中文断行与字距优化 */
+h1, h2, h3, h4, h5, h6, p, li, span, div { word-break: break-word; }
+
+/* Builder.io 段落中英混排时行高微调 */
+[class*="builder-block"] { letter-spacing: 0; }
+
+/* 去掉原站可能的暗色强制（对角页面影响） */
+img { max-width: 100%; height: auto; }
+
+/* 保证本地缺失字体时按钮文字不变形 */
+button { cursor: pointer; }
+
+/* 顶部公告条占位（若原站结构移除后留白） */
+a { text-decoration: inherit; }
+
+/* 顶部右侧登录/开始按钮（本地化补充，原站靠 JS 渲染） */
+.gi-top-actions{position:fixed;top:11px;right:40px;z-index:99999;display:flex;align-items:center;gap:9px}
+.gi-top-actions a{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;transition:all .15s}
+.gi-login{background:#fff;color:#111;border:1px solid #111}
+.gi-login:hover{background:#f4f4f4}
+.gi-start{background:#B8352B;color:#fff;border:1px solid #B8352B}
+.gi-start:hover{background:#9E2B22}
+@media(max-width:1024px){.gi-top-actions{right:16px;top:8px}.gi-top-actions a{height:34px;padding:0 16px;font-size:12px}}
+@media(max-width:640px){.gi-top-actions .gi-login{display:none}}
+
+/* 隐藏原站 JS 骨架屏占位（静态站点无 JS，用上方真实按钮替代） */
+.react-loading-skeleton{display:none !important}
+span[aria-busy="true"]{display:none !important}
+
+/* ==================== 原站风格导航栏 ==================== */
+/* 顶部公告条 */
+.gi-announce{position:relative;z-index:100002;background:#D7E6DE;color:#0b1f33;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 44px 7px 16px;font-size:12px;font-family:var(--gi-font);min-height:30px}
+.gi-announce-text{font-weight:500;line-height:1.3}
+.gi-announce-link{font-weight:700;text-decoration:underline;white-space:nowrap;color:#0b1f33}
+.gi-announce-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;cursor:default;opacity:.7}
+
+/* 主导航条 */
+.gi-header{position:sticky;top:0;z-index:100001;background:#fff;border-bottom:1px solid #e5e5e5;font-family:var(--gi-font)}
+.gi-header-inner{display:flex;align-items:center;gap:22px;height:56px;padding:0 20px;max-width:1600px;margin:0 auto}
+.gi-logo{display:block;flex:0 0 auto;width:74px;height:36px;color:#111}
+.gi-logo svg{width:74px;height:36px;display:block;fill:#111}
+.gi-nav{display:flex;align-items:center;gap:20px;flex:0 1 auto}
+.gi-nav-item{position:relative;display:flex;align-items:center;height:56px}
+.gi-nav-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#111;text-transform:uppercase;white-space:nowrap;padding:6px 0}
+.gi-nav-link:hover{color:#000;text-decoration:underline;text-underline-offset:4px}
+.gi-active .gi-nav-link{text-decoration:underline;text-underline-offset:4px}
+.gi-caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #111;transform:translateY(1px)}
+
+/* 右侧操作区 */
+.gi-nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex:0 0 auto}
+.gi-employer{font-size:11px;font-weight:800;letter-spacing:.3px;color:#111;text-transform:uppercase;white-space:nowrap}
+.gi-employer:hover{text-decoration:underline}
+.gi-login{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border:1px solid #111;border-radius:999px;font-size:12px;font-weight:800;color:#111;white-space:nowrap;background:#fff}
+.gi-login:hover{background:#f4f4f4}
+.gi-signup{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;background:#B8352B;border:1px solid #B8352B}
+.gi-signup:hover{background:#9E2B22}
+
+/* 下拉菜单 */
+.gi-dropdown{position:absolute;top:100%;left:0;z-index:100010;display:none;background:#fff;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden}
+.gi-has-drop:hover .gi-dropdown,.gi-nav-item:focus-within .gi-dropdown{display:flex}
+.gi-drop-wide{width:472px}
+.gi-drop-simple{width:190px}
+.gi-drop-feature{width:56%;min-height:232px;position:relative;padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.gi-drop-feature-txt{position:relative;z-index:2}
+.gi-drop-title{font-size:25px;font-weight:900;color:#111;line-height:1.05;letter-spacing:-.5px}
+.gi-drop-sub{font-size:12px;color:#3a3a3a;margin-top:5px;font-weight:500}
+.gi-drop-btn{display:inline-block;margin-top:12px;border:1.5px solid #111;border-radius:999px;padding:7px 18px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#111;background:transparent}
+.gi-drop-btn:hover{background:#111;color:#fff}
+/* 原站：照片铺满左区下半部，左上角轻微圆角，与蜜桃背景相接 */
+.gi-drop-img{position:absolute;left:0;bottom:0;width:100%;height:50%;object-fit:cover;object-position:center 32%;border-radius:0}
+.gi-drop-links{flex:1;padding:24px 20px;display:flex;flex-direction:column;gap:15px}
+.gi-drop-col-title{font-size:12px;font-weight:500;color:#8a8a8a;letter-spacing:.2px;margin-bottom:1px}
+.gi-drop-links a{font-size:14px;font-weight:700;color:#111}
+.gi-drop-links a:hover{color:#000;text-decoration:underline}
+
+/* 隐藏旧的临时按钮与骨架屏 */
+.gi-top-actions{display:none !important}
+
+/* 评价轮播：静态站无 JS，强制 3 张卡片横向均分并排（对齐英文版） */
+.swiperFade--gray .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important;padding:16px 0 40px !important}
+.swiperFade--gray .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important}
+.swiperFade--gray .swiper-slide article{width:100% !important;max-width:none !important}
+
+/* 其它轮播（专家团队等）：静态站无 JS，强制所有 slide 横向均分并排全部显示 */
+.swiperFade:not(.swiperFade--gray) .swiper-wrapper{display:flex !important;flex-direction:row !important;align-items:stretch !important;gap:16px !important;width:100% !important;transform:none !important;position:static !important}
+.swiperFade:not(.swiperFade--gray) .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important;left:auto !important}
+
+/* ==================== Feature spotlight / Dr. Becky in your pocket ==================== */
+.gi-feature-spotlight{background:#fff;padding:24px 20px 34px;font-family:var(--gi-font)}
+.gi-fs-inner{max-width:1120px;margin:0 auto;text-align:center}
+.gi-fs-kicker{font-size:13px;color:#5a5a5a;font-weight:500;margin:0 0 10px}
+.gi-fs-title{font-size:40px;line-height:1.15;font-weight:800;color:#1a1a1a;margin:0 0 16px;letter-spacing:-.5px}
+.gi-fs-desc{font-size:16px;line-height:1.6;color:#5a5a5a;max-width:760px;margin:0 auto 34px}
+.gi-fs-cards{display:flex;gap:22px;justify-content:center;align-items:stretch;text-align:left}
+.gi-fs-card{flex:1 1 0;max-width:540px;background:#F6F1E6;border:1px solid #e6dcc6;border-radius:20px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.gi-fs-tag{display:inline-block;align-self:flex-start;background:#B8352B;color:#fff;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:5px 10px;margin-bottom:14px}
+.gi-fs-card-title{font-size:21px;line-height:1.25;font-weight:800;color:#1a1a1a;margin:0 0 8px}
+.gi-fs-card-desc{font-size:14px;line-height:1.55;color:#5a5a5a;margin:0 0 22px}
+.gi-fs-shots{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:auto;min-height:0}
+.gi-fs-shots img{width:50%;max-width:260px;height:auto;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 -1px 14px rgba(0,0,0,.08)}
+@media(max-width:900px){
+  .gi-fs-title{font-size:30px}
+  .gi-fs-desc{font-size:15px}
+  .gi-fs-cards{flex-direction:column;align-items:center}
+  .gi-fs-card{width:100%;max-width:540px;padding-bottom:0}
+}
+@media(max-width:640px){
+  .gi-fs-title{font-size:26px}
+  .gi-fs-card-title{font-size:19px}
+}
+
+@media(max-width:1100px){.gi-employer{display:none}}
+@media(max-width:900px){
+  .gi-nav{gap:12px}.gi-nav-link{font-size:11px}
+  .gi-login{display:none}.gi-header-inner{gap:12px;padding:0 12px}
+  .gi-announce-text{font-size:11px}
+}
+@media(max-width:680px){
+  .gi-nav{display:none}
+  .gi-announce{padding:6px 30px 6px 10px;font-size:10px}
+  .gi-signup{margin-left:auto}
+}
+
+/* ==================== 东方配色：朱红底按钮统一白字（对比度修正） ==================== */
+.btn-primary,
+.btn.btn-primary,
+a.btn-primary{color:#fff !important}
+.btn-primary:hover,
+.btn-primary:active{color:#fff !important;background-color:#9E2B22 !important;border-color:#9E2B22 !important}
+/* 三阶段信任信息卡（朱红底）整块白字，覆盖原 text-black/70 */
+[style*="background-color:#B8352B"] .text-black\/70,
+[style*="background-color: #B8352B"] .text-black\/70{color:rgba(255,255,255,.9) !important}
+
+/* ==================== FAQ 手风琴图标：展开=减号，收起=加号 ==================== */
+/* 静态站无 JS，<details> 原生开合但内联 SVG 不会切换；用 CSS 按 open 状态统一控制 */
+details > summary i[class*="right-0"] svg{display:none !important}
+details > summary i[class*="right-0"]::before{
+  content:"+";
+  display:flex;align-items:center;justify-content:center;
+  width:20px;height:20px;
+  font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:300;line-height:1;
+  color:#111;
+}
+details[open] > summary i[class*="right-0"]::before{content:"−"}
+
+/* Why membership 轮播：原站每屏 3 个 + 分页；静态站显示前 3 个对齐英文原版 */
+.swiper-wrapper.gi-carousel-3per{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:16px !important;width:100% !important}
+.gi-carousel-3per > .swiper-slide{width:auto !important;max-width:none !important;min-width:0 !important;opacity:1 !important;flex:none !important}
+.gi-carousel-3per > .swiper-slide:nth-child(n+4){display:none !important}
+@media(max-width:900px){.swiper-wrapper.gi-carousel-3per{grid-template-columns:1fr !important}.gi-carousel-3per > .swiper-slide:nth-child(n+2){display:none !important}}
+</style>
 </head><body>
 
 <!-- ===== Good Inside 中文导航栏 ===== -->
