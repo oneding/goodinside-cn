@@ -86,6 +86,30 @@ span[aria-busy="true"]{display:none !important}
 .swiperFade--gray .swiper-slide{position:relative !important;opacity:1 !important;flex:1 1 0 !important;width:auto !important;max-width:none !important;min-width:0 !important;transform:none !important}
 .swiperFade--gray .swiper-slide article{width:100% !important;max-width:none !important}
 
+/* ==================== Feature spotlight / Dr. Becky in your pocket ==================== */
+.gi-feature-spotlight{background:#fff;padding:24px 20px 34px;font-family:var(--gi-font)}
+.gi-fs-inner{max-width:1120px;margin:0 auto;text-align:center}
+.gi-fs-kicker{font-size:13px;color:#5a5a5a;font-weight:500;margin:0 0 10px}
+.gi-fs-title{font-size:40px;line-height:1.15;font-weight:800;color:#1a1a1a;margin:0 0 16px;letter-spacing:-.5px}
+.gi-fs-desc{font-size:16px;line-height:1.6;color:#5a5a5a;max-width:760px;margin:0 auto 34px}
+.gi-fs-cards{display:flex;gap:22px;justify-content:center;align-items:stretch;text-align:left}
+.gi-fs-card{flex:1 1 0;max-width:540px;background:#FBF9F4;border:1px solid #f0ece1;border-radius:20px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.gi-fs-tag{display:inline-block;align-self:flex-start;background:#FACD06;color:#1a1a1a;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:5px 10px;margin-bottom:14px}
+.gi-fs-card-title{font-size:21px;line-height:1.25;font-weight:800;color:#1a1a1a;margin:0 0 8px}
+.gi-fs-card-desc{font-size:14px;line-height:1.55;color:#5a5a5a;margin:0 0 22px}
+.gi-fs-shots{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-top:auto;min-height:0}
+.gi-fs-shots img{width:50%;max-width:260px;height:auto;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 -1px 14px rgba(0,0,0,.08)}
+@media(max-width:900px){
+  .gi-fs-title{font-size:30px}
+  .gi-fs-desc{font-size:15px}
+  .gi-fs-cards{flex-direction:column;align-items:center}
+  .gi-fs-card{width:100%;max-width:540px;padding-bottom:0}
+}
+@media(max-width:640px){
+  .gi-fs-title{font-size:26px}
+  .gi-fs-card-title{font-size:19px}
+}
+
 @media(max-width:1100px){.gi-employer{display:none}}
 @media(max-width:900px){
   .gi-nav{gap:12px}.gi-nav-link{font-size:11px}
