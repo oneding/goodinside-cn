@@ -168,6 +168,23 @@ details[open] > summary i[class*="right-0"]::before{content:"−"}
 .gi-carousel-3per .css-ka5w9d picture{display:flex !important;align-items:flex-start !important;justify-content:center !important;height:100% !important}
 .gi-carousel-3per .css-ka5w9d img{height:auto !important;width:100% !important;object-fit:contain !important;object-position:top center !important;margin:0 auto !important}
 @media(max-width:640px){.gi-carousel-3per .css-ka5w9d{height:auto !important}}
+
+/* ==================== quiz 欢迎页（原站 JS 渲染，静态重建） ==================== */
+.gi-quiz-page{min-height:calc(100vh - 86px);display:flex;align-items:center;justify-content:center;background:#F6F1E6;padding:40px 20px;font-family:var(--gi-font)}
+.gi-quiz-card{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.gi-quiz-icon{width:56px;height:62px;color:#B8352B}
+.gi-quiz-icon svg{display:block;width:56px;height:62px;fill:#B8352B}
+.gi-quiz-title{font-size:34px;line-height:1.2;font-weight:800;color:#1a1a1a;letter-spacing:-.5px;margin:0}
+.gi-quiz-sub{font-size:16px;line-height:1.6;color:#5a5a5a;margin:0}
+.gi-quiz-actions{width:100%;max-width:520px;margin-top:10px}
+.gi-quiz-btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:999px;background:#B8352B;color:#fff;font-size:15px;font-weight:800;letter-spacing:.3px;text-decoration:none;transition:background .15s}
+.gi-quiz-btn:hover{background:#9E2B22;color:#fff}
+@media(max-width:640px){
+  .gi-quiz-page{min-height:calc(100vh - 76px);padding:28px 18px}
+  .gi-quiz-title{font-size:27px}
+  .gi-quiz-sub{font-size:15px}
+  .gi-quiz-icon,.gi-quiz-icon svg{width:48px;height:54px}
+}
 </style>
 </head><body>
 
@@ -251,5 +268,18 @@ details[open] > summary i[class*="right-0"]::before{content:"−"}
   </div>
 </header>
 
-<main class="jsx-2742893611"><div class="h-screen relative m-auto flex flex-col gap-12 align-middle items-center justify-center px-4 md:px-6 lg:px-8 xl:px-12 2xl:px-14 mx-auto max-w-full xl-min-container:w-[1248px]"><div class="animate-spin"><svg fill="none" height="44" viewbox="0 0 44 44" width="44" xmlns="http://www.w3.org/2000/svg"><path d="M41 22C41 11.5066 32.4934 3 22 3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41" stroke="#5E9E7A" stroke-width="5"></path></svg></div></div></main>
+<main class="gi-quiz-page">
+<div class="gi-quiz-card">
+<div aria-hidden="true" class="gi-quiz-icon">
+<svg fill="none" height="62" viewbox="0 0 56 62" width="56" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M37.8964 5.16675H18.1037C16.2254 5.16672 14.6752 5.16669 13.4125 5.28092C12.1009 5.39956 10.8953 5.65418 9.76282 6.29302C8.00664 7.28371 6.57882 8.86451 5.684 10.8088C5.10699 12.0626 4.87701 13.3974 4.76985 14.8495C4.66667 16.2476 4.6667 17.9639 4.66673 20.0434L4.66661 36.5222C4.66561 38.5769 4.66486 40.1028 4.98475 41.4245C5.84778 44.9905 8.36356 47.7758 11.5844 48.7313C12.3018 48.9441 13.0858 49.0288 14.0001 49.0622L14.0001 52.625C13.9999 53.2328 13.9998 53.8523 14.0415 54.3599C14.0813 54.8455 14.1868 55.7619 14.7647 56.5634C15.4296 57.4857 16.4379 58.0222 17.5038 58.0209C18.4301 58.0198 19.1424 57.5385 19.5097 57.2697C19.8938 56.9885 20.3306 56.6015 20.7592 56.2217L26.3898 51.2346C27.5999 50.1628 27.9591 49.8602 28.3324 49.6491C28.7069 49.4373 29.1054 49.2825 29.5173 49.1889C29.928 49.0956 30.3792 49.0834 31.9288 49.0834H37.8965C39.7747 49.0834 41.3249 49.0835 42.5877 48.9692C43.8992 48.8506 45.1049 48.596 46.2373 47.9571C47.9935 46.9665 49.4213 45.3857 50.3161 43.4413C50.8931 42.1875 51.1231 40.8527 51.2303 39.4006C51.3334 38.0026 51.3334 36.2863 51.3334 34.2068V20.0433C51.3334 17.9639 51.3334 16.2476 51.2303 14.8495C51.1231 13.3974 50.8931 12.0626 50.3161 10.8088C49.4213 8.86451 47.9935 7.28371 46.2373 6.29302C45.1049 5.65418 43.8992 5.39956 42.5877 5.28092C41.3249 5.16669 39.7747 5.16672 37.8964 5.16675ZM19.7623 18.9417C22.3926 16.4842 25.8933 17.2061 27.9926 19.8898C30.092 17.2061 33.5475 16.5101 36.223 18.9417C38.8985 21.3733 39.2236 25.5079 37.158 28.4143C35.8783 30.215 32.6664 33.5037 30.4076 35.7456C29.5778 36.569 29.163 36.9808 28.6651 37.1467C28.238 37.289 27.7473 37.289 27.3202 37.1467C26.8223 36.9808 26.4075 36.569 25.5777 35.7456C23.3189 33.5037 20.107 30.215 18.8272 28.4143C16.7617 25.5079 17.132 21.3991 19.7623 18.9417Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="gi-quiz-title">欢迎你，很高兴你来到这里。</h1>
+<p class="gi-quiz-sub">我们会为你的家庭找到最合适的方案。</p>
+<div class="gi-quiz-actions">
+<a class="gi-quiz-btn" href="membership.html">继续</a>
+</div>
+</div>
+</main>
 </body></html>
