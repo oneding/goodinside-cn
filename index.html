@@ -278,6 +278,20 @@ body.gi-onb{background:#F6F1E6;margin:0;min-height:100vh;font-family:var(--gi-fo
   .gi-gp-h2{font-size:17px}
   .gi-gp-card{padding:16px 16px 18px;margin:0 6px 12px}
 }
+
+/* ===== teen 页「专家」两张卡片：等高 + 头像上下对齐 ===== */
+/* 外层两列容器改为 stretch，让两卡等高（原 flex-end 导致文字多的卡更高、顶部错位） */
+.css-1q0iblx{align-items:stretch !important}
+/* 两个子列等高，并让内部卡片主体 flex 撑满剩余高度 */
+.css-1q0iblx > .css-10t7vxc{display:flex !important;flex-direction:column !important}
+.css-1q0iblx > .css-10t7vxc > .css-toc2e0,
+.css-1q0iblx > .css-10t7vxc > .css-du0cig,
+.css-1q0iblx > .css-10t7vxc > .css-19oyqq0{flex:1 1 auto !important}
+/* 头像容器统一为 248 圆形且顶部对齐 */
+.css-176y81g,.css-1uo6eac{height:318px !important;margin-bottom:-120px !important}
+.css-ojbh86,.css-apm14y{max-width:248px !important;max-height:248px !important;margin-bottom:-120px !important}
+/* 卡片主体统一 padding-top，给头像让出相同空间 */
+.css-toc2e0,.css-du0cig,.css-19oyqq0{padding-top:124px !important;align-items:stretch !important}
 </style>
 </head><body>
 
